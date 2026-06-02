@@ -13,5 +13,12 @@ while True:
         if event.type == pygame.QUIT: #if the uses presses the 'x' button, the game ends
             pygame.quit()
             sys.exit()
+    #drawing on the screen
+    screen.fill(black) #if not done, it leaves a small trailing smudge on the screen
+    pygame.draw.rect(screen, green, pygame.Rect(300, 200, 20, 20)) #this represents the snake's head
+    pygame.display.flip() #this updates the screen to show what we've drawn
+    clock.tick(60) #controls the speed of the game,60 frames per second
+
+
 
 
