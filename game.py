@@ -1,5 +1,6 @@
 # pyrefly: ignore [missing-import]
 import pygame #for building the game
+import random #for random food palcement
 import sys #for exiting the game
 pygame.init()
 width, height   = 500, 500 #the width and height of the gaming window
@@ -12,6 +13,10 @@ snake_y = 250 #the y-coordinate of the snake's head
 snake_speed = 20 #the speed at which the snake moves
 change_x = snake_speed
 change_y = 0 #the speed in the x coordinate increases, but y stays 0 in the beginning
+snake_body = [[snake_x, snake_y]]
+#for food placement
+food_x = random.randrange(0, 500, 20)
+food_y = random.randrange(0, 500, 20)
 while True:
     #pygame.event.get() records every mouse click, key press, and other keyboard actions
     for event in pygame.event.get(): #this loop check checks everything that has happened since the last frame
@@ -24,10 +29,10 @@ while True:
                 change_y = 0
             elif event.key == pygame.K_UP: #up arrow
                 change_x = 0
-                change_y = -snake_speed
+                change_y = -snake_speed #y-negative
             elif event.key == pygame.K_DOWN: #down arrow
                 change_x = 0
-                change_y = snake_speed
+                change_y = snake_speed #y-positive
 
         if event.type == pygame.QUIT: #if the uses presses the 'x' button, the game ends
             pygame.quit()
@@ -35,15 +40,20 @@ while True:
     # Automatically move the snake based on current direction
     snake_x += change_x
     snake_y += change_y
+    # 1. Add the brand new head position to the front of the list
+    snake_body.insert(0, [snake_x, snake_y])
 
     screen.fill(black)
+    #check if snake head hits the food (Eating logic)
+    if snake_x == food_x and snake_y == food_y:
+        food_x = random.randrange(0, 500, 20)
+        food_y = random.randrange(0, 500, 20)
+    else:
+        snake_body.pop() #removes the last element of the list (tail)
     
-    # Use snake_x and snake_y instead of fixed numbers
-    pygame.draw.rect(screen, green, pygame.Rect(snake_x, snake_y, 20, 20))
-    
+    pygame.draw.rect(screen, green, pygame.Rect(food_x, food_y, 20, 20)) #draws the food at apt places 
+    for segment in snake_body:
+        pygame.draw.rect(screen, green, pygame.Rect(segment[0], segment[1], 20, 20))
     pygame.display.flip() #this updates the screen to show what we've drawn
-    clock.tick(10) #controls the speed of the game, 10 frames per second to keep it playable
-
-
-
+    clock.tick(5) #controls the speed of the game, 10 frames per second to keep it playable
 
